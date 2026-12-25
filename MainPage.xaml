@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.MainPage"
+             Title="Детали">
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          Padding="16" RowSpacing="10">
+
+        <SearchBar x:Name="SearchBox"
+                   Placeholder="Поиск по названию детали…"
+                   SearchButtonPressed="OnSearch"
+                   TextChanged="OnSearchLive" />
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="8">
+            <Button Text="Найти" Clicked="OnSearch" />
+            <Button Text="Сброс" Clicked="OnReset" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="2" x:Name="PartsList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#DDD" StrokeThickness="1" Margin="0,4"
+                            Padding="12" StrokeShape="RoundRectangle 8">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Description}"
+                                   FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding SerialNumber, StringFormat='Серийный номер: {0}'}" />
+                            <Label Text="{Binding Price, StringFormat='Цена: {0:F2} руб.'}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
